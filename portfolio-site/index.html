@@ -240,40 +240,98 @@
             </div>
 
             <div id="odooGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <article data-odoo-cat="nysc modules" class="odoo-card bg-surface border border-amber/30 rounded-2xl p-5 card-hover space-y-3 relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-amberSoft to-transparent pointer-events-none"></div>
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-mono text-[10px] uppercase tracking-wider text-amber font-semibold">Custom Module &bull; NYSC</span>
-                        <div class="flex items-center gap-1.5">
+
+                <!-- FEATURED NYSC CARD (Spans full width) -->
+                <article data-odoo-cat="nysc modules" class="odoo-card md:col-span-2 bg-surface border border-amber/30 rounded-2xl p-5 sm:p-6 card-hover space-y-5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-amberSoft to-transparent pointer-events-none"></div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10">
+                        <div>
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-amber font-semibold">Custom Module &bull; Featured Work</span>
+                            <h3 class="font-display font-bold text-lg text-ink mt-1">NYSC Verification &amp; Onboarding Portal</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
                             <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emeraldSoft text-emerald border border-emerald/25 font-semibold">Shipped</span>
                             <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-amberSoft text-amber border border-amber/20">Odoo 17</span>
                         </div>
                     </div>
-                    <h3 class="font-display font-bold text-base text-ink">NYSC Verification &amp; Onboarding Module</h3>
-                    <p class="text-xs text-muted leading-relaxed">
+
+                    <p class="text-xs text-muted leading-relaxed max-w-4xl relative z-10">
                         Shipped custom Odoo module that digitizes NYSC candidate verification — call-up letter intake, state-code/batch validation, multi-stage document approval, and onboarding status tracking — replacing manual verification steps with an auditable Odoo workflow.
                     </p>
-                    <div class="flex flex-wrap gap-1.5 pt-1">
+
+                    <!-- NYSC Screenshots (FIXED LAYOUT) -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 relative z-10">
+                        <div class="rounded-xl border border-line bg-canvas p-3 flex flex-col justify-start shadow-xs">
+                            <img src="nysc-step1.png" alt="NYSC Step 1 Verification" class="w-full h-auto rounded-lg border border-line shadow-sm">
+                        </div>
+                        <div class="rounded-xl border border-line bg-canvas p-3 flex flex-col justify-start shadow-xs">
+                            <img src="nysc-step2.png" alt="NYSC Step 2 Details" class="w-full h-auto rounded-lg border border-line shadow-sm">
+                        </div>
+                        <div class="rounded-xl border border-line bg-[#1e1e1e] p-3 flex flex-col justify-start shadow-xs">
+                            <img src="nysc-code.png" alt="NYSC Code Snippet" class="w-full h-auto rounded-lg border border-[#333] shadow-sm">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 pt-2 relative z-10">
                         <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Python</span>
                         <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Odoo ORM</span>
                         <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Workflow</span>
                         <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">QWeb</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">REST API</span>
                     </div>
                 </article>
 
-                <article data-odoo-cat="integrations modules" class="odoo-card bg-surface border border-line rounded-2xl p-5 card-hover space-y-3">
+                <!-- NEW DASHBOARD CARD (With your first screenshot) -->
+                <article data-odoo-cat="modules integrations" class="odoo-card bg-surface border border-line rounded-2xl p-5 card-hover space-y-3 flex flex-col">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="font-mono text-[10px] uppercase tracking-wider text-cobalt font-semibold">Integration + Module</span>
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-cobalt font-semibold">Custom Module &bull; HR / Dashboard</span>
                         <div class="flex items-center gap-1.5">
                             <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emeraldSoft text-emerald border border-emerald/25 font-semibold">Shipped</span>
-                            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-cobaltSoft text-cobalt border border-cobalt/20">Odoo 14–19</span>
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-cobaltSoft text-cobalt border border-cobalt/20">Odoo 16</span>
                         </div>
                     </div>
-                    <h3 class="font-display font-bold text-base text-ink">Real-Time Cash-Flow &amp; Financial Reporting</h3>
-                    <p class="text-xs text-muted leading-relaxed">
-                        Custom Python REST APIs streaming external financial data into Odoo for real-time cash-flow analysis and automated predictive financial reports.
+                    <h3 class="font-display font-bold text-base text-ink">Corporate HR Dashboard &amp; Leave Management</h3>
+                    <p class="text-xs text-muted leading-relaxed flex-1">
+                        Custom HR portal interface handling pending leave requests, manager approvals, and employee leave balance tracking integrated directly into Odoo backend workflows.
                     </p>
-                    <div class="flex flex-wrap gap-1.5 pt-1">
+                    <div class="rounded-xl border border-line bg-canvas p-3 flex flex-col justify-start shadow-xs mt-2">
+                        <img src="odoo-dashboard.png" alt="HR Dashboard" class="w-full h-auto rounded-lg border border-line shadow-sm">
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-2">
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Odoo Web</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">XML Views</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Python</span>
+                    </div>
+                </article>
+
+                <!-- FINANCIAL REPORTING CARD (Updated with your two new images) -->
+                <article data-odoo-cat="integrations modules" class="odoo-card bg-surface border border-line rounded-2xl p-5 card-hover space-y-3 flex flex-col">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-cobalt font-semibold">Integration + Module</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emeraldSoft text-emerald border border-emerald/25 font-semibold">Shipped</span>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-cobaltSoft text-cobalt border border-cobalt/20">Odoo 14–19</span>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-ink">Real-Time Cash-Flow &amp; Financial Reporting</h3>
+                        <p class="text-xs text-muted leading-relaxed mt-2">
+                            Custom Python REST APIs streaming external financial data into Odoo for real-time cash-flow analysis and automated predictive financial reports.
+                        </p>
+                    </div>
+
+                    <!-- New Financial Images -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <div class="rounded-xl border border-line bg-[#1e1e1e] p-3 flex flex-col justify-start shadow-xs">
+                            <img src="finance-code.png" alt="Financial Code Snippet" class="w-full h-auto rounded-lg border border-[#333] shadow-sm">
+                        </div>
+                        <div class="rounded-xl border border-line bg-canvas p-3 flex flex-col justify-start shadow-xs">
+                            <img src="finance-ui.png" alt="Financial Dashboard UI" class="w-full h-auto rounded-lg border border-line shadow-sm">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 pt-4">
                         <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">REST API</span>
                         <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Python</span>
                         <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">PostgreSQL</span>
@@ -281,27 +339,7 @@
                     </div>
                 </article>
 
-                <article data-odoo-cat="modules" class="odoo-card bg-surface border border-line rounded-2xl p-5 card-hover space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-mono text-[10px] uppercase tracking-wider text-amber font-semibold">Custom Modules</span>
-                        <div class="flex items-center gap-1.5">
-                            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emeraldSoft text-emerald border border-emerald/25 font-semibold">Shipped</span>
-                            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-amberSoft text-amber border border-amber/20">Odoo 14–19</span>
-                        </div>
-                    </div>
-                    <h3 class="font-display font-bold text-base text-ink">Business Workflow Automation Modules</h3>
-                    <p class="text-xs text-muted leading-relaxed">
-                        A shipped suite of custom Odoo modules automating manual business workflows — cutting manual ops by 25% and increasing system functionality by 30%.
-                    </p>
-                    <div class="flex flex-wrap gap-1.5 pt-1">
-                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Python</span>
-                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Odoo ORM</span>
-                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">QWeb</span>
-                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Cron Jobs</span>
-                    </div>
-                </article>
-
-                <article data-odoo-cat="integrations" class="odoo-card bg-surface border border-line rounded-2xl p-5 card-hover space-y-3">
+                <article data-odoo-cat="integrations" class="odoo-card md:col-span-2 bg-surface border border-line rounded-2xl p-5 card-hover space-y-3">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-mono text-[10px] uppercase tracking-wider text-cobalt font-semibold">DevOps &amp; Deployment</span>
                         <div class="flex items-center gap-1.5">
@@ -410,7 +448,7 @@
                         <div class="py-3 last:pb-0 flex items-start justify-between gap-3">
                             <div>
                                 <div class="font-semibold text-ink">B.Eng. Agricultural &amp; Biosystems Eng.</div>
-                                <div class="text-muted mt-0.5">University of Ilorin &bull;</div>
+                                <div class="text-muted mt-0.5">University of Ilorin &bull; 2017</div>
                             </div>
                             <span class="font-mono text-subtle shrink-0">Degree</span>
                         </div>
