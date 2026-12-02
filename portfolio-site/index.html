@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boluwatife Adesanya — AI, Backend &amp; Odoo/ERP Systems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canvas: '#F6F8FB', surface: '#FFFFFF', panel: '#EEF2F7',
+                        ink: '#0F172A', muted: '#475569', subtle: '#64748B', line: '#E2E8F0',
+                        cobalt: '#1D4ED8', cobaltHover: '#1E40AF', cobaltSoft: '#EFF6FF',
+                        amber: '#D97706', amberSoft: '#FFFBEB',
+                        emerald: '#059669', emeraldSoft: '#ECFDF5'
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F6F8FB; color: #0F172A; -webkit-font-smoothing: antialiased; }
+        .nav-blur { background: rgba(246, 248, 251, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .hero-grid { background-image: linear-gradient(to right, rgba(29, 78, 216, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(29, 78, 216, 0.04) 1px, transparent 1px); background-size: 28px 28px; }
+        .card-hover { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.2s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.12); border-color: #CBD5E1; }
+        .panel-fade { animation: panelFade 0.25s ease-out forwards; }
+        @keyframes panelFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .dynamic-profile { position: relative; overflow: hidden; }
+        .dynamic-profile img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease-in-out; }
+        .dynamic-profile img.active { opacity: 1; position: relative; }
+
+        .company-logo {
+            width: 40px; height: 40px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid #E2E8F0;
+            padding: 4px;
+        }
+
+        img {
+            -webkit-user-drag: none;
+            user-select: none;
+            -moz-user-select: none;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            pointer-events: none;
+        }
+        a img { pointer-events: auto; }
+    </style>
+</head>
+<body class="font-sans selection:bg-cobalt/15 selection:text-ink">
+
+    <header class="sticky top-0 z-40 nav-blur border-b border-line">
+        <nav aria-label="Primary" class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-2 font-display font-bold text-sm tracking-tight text-ink">
+                <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+                <span>Boluwatife Adesanya</span>
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-xs font-medium text-muted">
+                <a href="#playground" class="hover:text-cobalt transition-colors">Live Systems</a>
+                <a href="#odoo" class="hover:text-cobalt transition-colors">Odoo / ERP</a>
+                <a href="#projects" class="hover:text-cobalt transition-colors">Work</a>
+                <a href="#background" class="hover:text-cobalt transition-colors">Experience</a>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="https://github.com/bolujava" target="_blank" rel="noopener" class="text-xs font-mono text-muted hover:text-ink px-2.5 py-1.5 rounded-lg border border-line bg-surface transition-colors">GitHub &#8599;</a>
+                <a href="#contact" class="text-xs font-medium text-white bg-cobalt hover:bg-cobaltHover px-3.5 py-1.5 rounded-lg transition-colors">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="top" class="pb-20">
+
+        <section class="hero-grid border-b border-line">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+
+                <div class="flex flex-col md:flex-row items-center gap-10">
+                    <div class="w-48 h-48 sm:w-64 sm:h-64 shrink-0 relative">
+                        <div class="absolute inset-0 rounded-full ring-1 ring-line shadow-xl z-10 pointer-events-none"></div>
+                        <div class="w-full h-full rounded-full bg-canvas dynamic-profile">
+                            <img src="img_9x2k.jpg" alt="Boluwatife Adesanya" class="active" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <img src="img_4v7m.jpg" alt="Boluwatife Adesanya" onerror="this.style.display='none';">
+                            <img src="img_8p1q.jpg" alt="Boluwatife Adesanya" onerror="this.style.display='none';">
+                            <div class="hidden absolute inset-0 flex items-center justify-center bg-gradient-to-br from-ink via-slate-800 to-cobalt text-white font-display font-bold text-4xl tracking-tight">BA</div>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 text-center md:text-left space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cobaltSoft border border-cobalt/20 text-xs font-medium text-cobalt">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber"></span>
+                            <span>AI, Backend &amp; ERP Engineer</span>
+                        </div>
+                        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.1]">
+                            Production AI, Backend &amp; Odoo/ERP.
+                        </h1>
+                        <p class="text-sm sm:text-base text-muted max-w-xl mx-auto md:mx-0 leading-relaxed">
+                            I architect and ship robust systems — from fine-tuned AI models and resilient infrastructure to enterprise ERP modules — all benchmarked against ground truth.
+                        </p>
+                        <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-amber bg-amberSoft border border-amber/20 px-2 py-1 rounded-md">
+                                <span class="w-1 h-1 rounded-full bg-amber"></span> Open to Roles
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald bg-emeraldSoft border border-emerald/25 px-2 py-1 rounded-md font-semibold">
+                                <span class="w-1 h-1 rounded-full bg-emerald"></span> 7+ ERP Modules Shipped
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 pt-8 border-t border-line">
+                    <p class="text-[11px] font-mono text-subtle uppercase tracking-wider mb-4 text-center md:text-left">Explore my specialties</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <a href="#playground" class="group flex flex-col p-5 bg-surface border border-line hover:border-cobalt/40 rounded-2xl transition-all hover:-translate-y-1 hover:shadow-lg">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-cobaltSoft text-cobalt flex items-center justify-center group-hover:bg-cobalt group-hover:text-white transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3v2.25M14.25 3v2.25M3 9.75h2.25M3 14.25h2.25M18.75 9.75H21M18.75 14.25H21M4.5 6.75a2.25 2.25 0 012.25-2.25h10.5a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25H6.75a2.25 2.25 0 01-2.25-2.25V6.75z"/></svg>
+                                </div>
+                                <span class="font-mono text-[10px] text-cobalt bg-cobaltSoft px-2 py-0.5 rounded">3 Systems</span>
+                            </div>
+                            <h3 class="font-display font-bold text-ink text-base">AI &amp; LLM Systems</h3>
+                            <p class="text-xs text-muted mt-1.5 leading-relaxed flex-1">Fine-tuned models, ReAct agents, evaluated RAG pipelines.</p>
+                            <div class="mt-3 text-xs font-medium text-cobalt flex items-center gap-1 group-hover:gap-2 transition-all">View AI Work &rarr;</div>
+                        </a>
+                        <a href="#projects" class="group flex flex-col p-5 bg-surface border border-line hover:border-ink/40 rounded-2xl transition-all hover:-translate-y-1 hover:shadow-lg">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-panel text-ink flex items-center justify-center group-hover:bg-ink group-hover:text-white transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3V6.75a3 3 0 013-3h13.5a3 3 0 013 3v4.5a3 3 0 01-3 3m-13.5 0v3.75a3 3 0 003 3h7.5a3 3 0 003-3v-3.75M9 9.75h6"/></svg>
+                                </div>
+                                <span class="font-mono text-[10px] text-subtle bg-panel px-2 py-0.5 rounded">3 Systems</span>
+                            </div>
+                            <h3 class="font-display font-bold text-ink text-base">Backend &amp; Infra</h3>
+                            <p class="text-xs text-muted mt-1.5 leading-relaxed flex-1">Python &amp; Java microservices, APIs, Dockerized deploys.</p>
+                            <div class="mt-3 text-xs font-medium text-ink flex items-center gap-1 group-hover:gap-2 transition-all">View Backend Work &rarr;</div>
+                        </a>
+                        <a href="#odoo" class="group flex flex-col p-5 bg-amberSoft/40 border border-amber/30 hover:border-amber/50 rounded-2xl transition-all hover:-translate-y-1 hover:shadow-lg">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-10 h-10 rounded-lg bg-amberSoft text-amber flex items-center justify-center group-hover:bg-amber group-hover:text-white transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>
+                                </div>
+                                <span class="font-mono text-[10px] text-emerald bg-emeraldSoft border border-emerald/20 px-2 py-0.5 rounded font-semibold">7+ Shipped</span>
+                            </div>
+                            <h3 class="font-display font-bold text-ink text-base">Odoo / ERP</h3>
+                            <p class="text-xs text-muted mt-1.5 leading-relaxed flex-1">Custom modules, NYSC verification, CI/CD.</p>
+                            <div class="mt-3 text-xs font-medium text-amber flex items-center gap-1 group-hover:gap-2 transition-all">View ERP Work &rarr;</div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-10 pt-6 border-t border-line text-center md:text-left">
+                    <p class="text-[10px] font-mono text-subtle uppercase tracking-wider mb-4">Enterprise ERP Engineering for</p>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-8 gap-y-4">
+                        <div class="flex items-center gap-3">
+                            <img src="lg_3h5t.png" alt="Lotus Beta Analytics" class="company-logo" onerror="this.style.display='none'">
+                            <span class="font-display font-semibold text-sm text-ink/80">Lotus Beta Analytics</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <img src="lg_6n2w.png" alt="Dubri" class="company-logo" onerror="this.style.display='none'">
+                            <span class="font-display font-semibold text-sm text-ink/80">Dubri</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <img src="lg_1r9c.png" alt="Flyunitednigeria" class="company-logo" onerror="this.style.display='none'">
+                            <span class="font-display font-semibold text-sm text-ink/80">Flyunitednigeria</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <img src="lg_7y4b.png" alt="Fintrak" class="company-logo" onerror="this.style.display='none'">
+                            <span class="font-display font-semibold text-sm text-ink/80">Fintrak</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <img src="lg_2d8f.png" alt="Intercontra" class="company-logo" onerror="this.style.display='none'">
+                            <span class="font-display font-semibold text-sm text-ink/80">Intercontra</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-surface border border-line rounded-xl px-4 py-3">
+                        <div class="font-display text-lg sm:text-xl font-bold text-cobalt">20 / 20</div>
+                        <div class="text-[11px] font-medium text-ink mt-0.5">JSON Exact Match</div>
+                    </div>
+                    <div class="bg-surface border border-line rounded-xl px-4 py-3">
+                        <div class="font-display text-lg sm:text-xl font-bold text-ink">+30%</div>
+                        <div class="text-[11px] font-medium text-ink mt-0.5">Odoo Functionality</div>
+                    </div>
+                    <div class="bg-surface border border-line rounded-xl px-4 py-3">
+                        <div class="font-display text-lg sm:text-xl font-bold text-amber">-50%</div>
+                        <div class="text-[11px] font-medium text-ink mt-0.5">Server Downtime</div>
+                    </div>
+                    <div class="bg-surface border border-line rounded-xl px-4 py-3">
+                        <div class="font-display text-lg sm:text-xl font-bold text-ink">-25%</div>
+                        <div class="text-[11px] font-medium text-ink mt-0.5">Manual Ops</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="playground" class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 sm:pt-18 scroll-mt-16">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-cobalt font-semibold">01 / Interactive Proof</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-ink mt-0.5">Flagship Systems &amp; Eval Playground</h2>
+                </div>
+                <div role="tablist" aria-label="Flagship systems" class="inline-flex flex-wrap p-1 rounded-xl bg-panel border border-line self-start gap-0.5">
+                    <button type="button" role="tab" id="tab-rectuna" onclick="switchSystem('rectuna')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-surface text-cobalt shadow-xs">1. Rectuna</button>
+                    <button type="button" role="tab" id="tab-fred" onclick="switchSystem('fred')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition-all">2. FRED Agent</button>
+                    <button type="button" role="tab" id="tab-odoo" onclick="switchSystem('odoo')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition-all">3. Odoo</button>
+                    <button type="button" role="tab" id="tab-rag" onclick="switchSystem('rag')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition-all">4. ERP RAG</button>
+                </div>
+            </div>
+            <div id="playgroundContainer" class="bg-surface border border-line rounded-2xl p-5 sm:p-7 shadow-xs panel-fade"></div>
+        </section>
+
+        <section id="odoo" class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 sm:pt-18 scroll-mt-16">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-amber font-semibold">02 / ERP Specialty</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-ink mt-0.5">Odoo &amp; ERP Engineering</h2>
+                    <p class="text-xs text-muted mt-1.5 max-w-xl">
+                        Shipped custom modules, NYSC verification workflows, financial integrations, and Linux/CI-CD deployment across Odoo 14–19.
+                    </p>
+                </div>
+                <div role="tablist" aria-label="Odoo project filters" class="inline-flex flex-wrap p-1 rounded-xl bg-panel border border-line self-start gap-0.5">
+                    <button type="button" role="tab" onclick="filterOdoo('all')" id="odoo-tab-all" class="odoo-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-surface text-cobalt shadow-xs">All</button>
+                    <button type="button" role="tab" onclick="filterOdoo('modules')" id="odoo-tab-modules" class="odoo-tab px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition-all">Modules</button>
+                    <button type="button" role="tab" onclick="filterOdoo('integrations')" id="odoo-tab-integrations" class="odoo-tab px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition-all">Integrations</button>
+                    <button type="button" role="tab" onclick="filterOdoo('nysc')" id="odoo-tab-nysc" class="odoo-tab px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition-all">NYSC</button>
+                </div>
+            </div>
+
+            <div id="odooGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <article data-odoo-cat="nysc modules" class="odoo-card bg-surface border border-amber/30 rounded-2xl p-5 card-hover space-y-3 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-amberSoft to-transparent pointer-events-none"></div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-amber font-semibold">Custom Module &bull; NYSC</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emeraldSoft text-emerald border border-emerald/25 font-semibold">Shipped</span>
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-amberSoft text-amber border border-amber/20">Odoo 17</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-ink">NYSC Verification &amp; Onboarding Module</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Shipped custom Odoo module that digitizes NYSC candidate verification — call-up letter intake, state-code/batch validation, multi-stage document approval, and onboarding status tracking — replacing manual verification steps with an auditable Odoo workflow.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Python</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Odoo ORM</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Workflow</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">QWeb</span>
+                    </div>
+                </article>
+
+                <article data-odoo-cat="integrations modules" class="odoo-card bg-surface border border-line rounded-2xl p-5 card-hover space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-cobalt font-semibold">Integration + Module</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emeraldSoft text-emerald border border-emerald/25 font-semibold">Shipped</span>
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-cobaltSoft text-cobalt border border-cobalt/20">Odoo 14–19</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-ink">Real-Time Cash-Flow &amp; Financial Reporting</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Custom Python REST APIs streaming external financial data into Odoo for real-time cash-flow analysis and automated predictive financial reports.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">REST API</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Python</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">PostgreSQL</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Docker</span>
+                    </div>
+                </article>
+
+                <article data-odoo-cat="modules" class="odoo-card bg-surface border border-line rounded-2xl p-5 card-hover space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-amber font-semibold">Custom Modules</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emeraldSoft text-emerald border border-emerald/25 font-semibold">Shipped</span>
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-amberSoft text-amber border border-amber/20">Odoo 14–19</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-ink">Business Workflow Automation Modules</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        A shipped suite of custom Odoo modules automating manual business workflows — cutting manual ops by 25% and increasing system functionality by 30%.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Python</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Odoo ORM</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">QWeb</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Cron Jobs</span>
+                    </div>
+                </article>
+
+                <article data-odoo-cat="integrations" class="odoo-card bg-surface border border-line rounded-2xl p-5 card-hover space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-cobalt font-semibold">DevOps &amp; Deployment</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-emeraldSoft text-emerald border border-emerald/25 font-semibold">Shipped</span>
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-cobaltSoft text-cobalt border border-cobalt/20">CI/CD</span>
+                        </div>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-ink">Odoo CI/CD &amp; Linux Operations</h3>
+                    <p class="text-xs text-muted leading-relaxed">
+                        Custom GitHub Actions pipelines for Odoo module deployment, Dockerized environments, and Linux system administration that cut server downtime by 50%.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">GitHub Actions</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Docker</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Linux / Systemd</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="projects" class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 sm:pt-18 scroll-mt-16">
+            <div class="mb-5">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-amber font-semibold">03 / Engineering Work</span>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-ink mt-0.5">Selected Systems</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <article class="bg-surface border border-line rounded-2xl p-5 card-hover flex flex-col justify-between gap-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                            <span class="text-cobalt font-medium">ML &amp; Time-Series</span>
+                            <a href="https://github.com/bolujava" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-md border border-line text-ink hover:border-cobalt hover:text-cobalt transition-colors">Repo &#8599;</a>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-ink">Predictive Financial Analytics</h3>
+                        <p class="text-xs text-muted leading-relaxed">Binary classifier on 3,960+ TSLA trading days detecting 10/50-day MA crossovers via Django REST.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Scikit-Learn</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Pandas</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Django REST</span>
+                    </div>
+                </article>
+                <article class="bg-surface border border-line rounded-2xl p-5 card-hover flex flex-col justify-between gap-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                            <span class="text-amber font-medium">Java &amp; Spring Boot</span>
+                            <a href="https://github.com/bolujava" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-md border border-line text-ink hover:border-cobalt hover:text-cobalt transition-colors">Repo &#8599;</a>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-ink">Smart-Quiz Enterprise Engine</h3>
+                        <p class="text-xs text-muted leading-relaxed">Containerized testing platform with role-based JWT auth, automated grading, and optimized MySQL schemas.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Java</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Spring Boot</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Docker</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">MySQL</span>
+                    </div>
+                </article>
+                <article class="bg-surface border border-line rounded-2xl p-5 card-hover flex flex-col justify-between gap-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                            <span class="text-cobalt font-medium">Microservice</span>
+                            <a href="https://github.com/bolujava" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-md border border-line text-ink hover:border-cobalt hover:text-cobalt transition-colors">Repo &#8599;</a>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-ink">Automated Contact Reminder</h3>
+                        <p class="text-xs text-muted leading-relaxed">Flask microservice on Vercel delivering multi-channel Email/SMS notifications with fault-tolerant PostgreSQL schema.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Flask</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Twilio</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">PostgreSQL</span>
+                        <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Vercel</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="background" class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 sm:pt-18 scroll-mt-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-6 bg-surface border border-line rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-display font-bold text-base text-ink">Experience &amp; Education</h2>
+                        <span class="font-mono text-[11px] text-subtle">4+ Years</span>
+                    </div>
+                    <div class="divide-y divide-line text-xs">
+                        <div class="py-3 first:pt-0 flex items-start justify-between gap-3">
+                            <div>
+                                <div class="font-semibold text-ink">ERP Software Engineer &amp; Backend Developer</div>
+                                <div class="text-cobalt font-medium mt-0.5">Lotus Beta Analytics</div>
+                            </div>
+                            <span class="font-mono text-subtle shrink-0">2024 – Present</span>
+                        </div>
+                        <div class="py-3 flex items-start justify-between gap-3">
+                            <div>
+                                <div class="font-semibold text-ink">Software Engineer (Internship)</div>
+                                <div class="text-muted mt-0.5">Decagon Institute</div>
+                            </div>
+                            <span class="font-mono text-subtle shrink-0">2023 – 2024</span>
+                        </div>
+                        <div class="py-3 flex items-start justify-between gap-3">
+                            <div>
+                                <div class="font-semibold text-ink">Volunteer Software Engineering Instructor</div>
+                                <div class="text-muted mt-0.5">Drux Coding Bootcamp</div>
+                            </div>
+                            <span class="font-mono text-subtle shrink-0">2021 – 2023</span>
+                        </div>
+                        <div class="py-3 last:pb-0 flex items-start justify-between gap-3">
+                            <div>
+                                <div class="font-semibold text-ink">B.Eng. Agricultural &amp; Biosystems Eng.</div>
+                                <div class="text-muted mt-0.5">University of Ilorin &bull; Elements of AI (2026)</div>
+                            </div>
+                            <span class="font-mono text-subtle shrink-0">Degree</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 bg-surface border border-line rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-display font-bold text-base text-ink">Technical Stack</h2>
+                        <span class="font-mono text-[11px] text-subtle">Production</span>
+                    </div>
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-cobalt font-semibold mb-1.5">AI &amp; Fine-Tuning</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="font-mono text-[11px] bg-cobaltSoft text-cobalt border border-cobalt/15 px-2 py-0.5 rounded-md">LoRA / QLoRA</span>
+                                <span class="font-mono text-[11px] bg-cobaltSoft text-cobalt border border-cobalt/15 px-2 py-0.5 rounded-md">HuggingFace PEFT</span>
+                                <span class="font-mono text-[11px] bg-cobaltSoft text-cobalt border border-cobalt/15 px-2 py-0.5 rounded-md">ReAct Agents</span>
+                                <span class="font-mono text-[11px] bg-cobaltSoft text-cobalt border border-cobalt/15 px-2 py-0.5 rounded-md">Chroma RAG</span>
+                                <span class="font-mono text-[11px] bg-cobaltSoft text-cobalt border border-cobalt/15 px-2 py-0.5 rounded-md">Eval Harnesses</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-amber font-semibold mb-1.5">Backend &amp; ERP</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="font-mono text-[11px] bg-amberSoft text-amber border border-amber/20 px-2 py-0.5 rounded-md">Python (FastAPI, Django, Flask)</span>
+                                <span class="font-mono text-[11px] bg-amberSoft text-amber border border-amber/20 px-2 py-0.5 rounded-md">Java / Spring Boot</span>
+                                <span class="font-mono text-[11px] bg-amberSoft text-amber border border-amber/20 px-2 py-0.5 rounded-md">Odoo ERP (14–19)</span>
+                                <span class="font-mono text-[11px] bg-amberSoft text-amber border border-amber/20 px-2 py-0.5 rounded-md">REST / Microservices</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-subtle font-semibold mb-1.5">Data &amp; Infrastructure</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">PostgreSQL / MySQL / MongoDB</span>
+                                <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Docker</span>
+                                <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Linux / Systemd</span>
+                                <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">GitHub Actions</span>
+                                <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">Vercel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contact" class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 sm:pt-18 scroll-mt-16">
+            <div class="bg-ink text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div class="space-y-1.5">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold tracking-tight">Let's ship reliable systems.</h2>
+                    <p class="text-xs sm:text-sm text-slate-300">Available for AI engineering, backend, and Odoo/ERP roles.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <a href="mailto:boluwatifeman@gmail.com" class="inline-flex items-center gap-1.5 bg-cobalt hover:bg-cobaltHover text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition-colors">
+                        <span>Email Me</span><span>&#8599;</span>
+                    </a>
+                    <a href="https://wa.me/2348134101764" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-emerald hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition-colors">
+                        <span>WhatsApp</span><span>&#8599;</span>
+                    </a>
+                    <button type="button" onclick="copyEmail()" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/15 text-white text-xs font-mono px-3.5 py-2.5 rounded-xl transition-colors">
+                        <span id="footerEmailLabel">boluwatifeman@gmail.com</span>
+                    </button>
+                </div>
+            </div>
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-subtle">
+                <div class="font-mono">+234 813 410 1764 &bull; Lagos, Nigeria</div>
+                <div class="flex items-center gap-5 font-mono">
+                    <a href="https://github.com/bolujava" target="_blank" rel="noopener" class="hover:text-cobalt transition-colors">GitHub &#8599;</a>
+                    <a href="https://huggingface.co/heydothan" target="_blank" rel="noopener" class="hover:text-cobalt transition-colors">HuggingFace &#8599;</a>
+                    <a href="https://linkedin.com/in/boluwatife-adesanya-dre" target="_blank" rel="noopener" class="hover:text-cobalt transition-colors">LinkedIn &#8599;</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <a href="https://wa.me/2348134101764" target="_blank" rel="noopener" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-3.5 rounded-full shadow-lg hover:scale-105 transition-transform" aria-label="Chat on WhatsApp">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 bg-ink text-white text-xs font-mono px-3.5 py-2 rounded-xl shadow-lg border border-white/10">
+        <span class="w-2 h-2 rounded-full bg-amber"></span>
+        <span>Copied boluwatifeman@gmail.com</span>
+    </div>
+
+    <script>
+        let activeSystem = 'rectuna';
+        let rectunaView = 'extracted';
+        let ragStrategy = 'semantic';
+
+        let currentProfileImg = 0;
+        const profileImages = document.querySelectorAll('.dynamic-profile img');
+        if(profileImages.length > 1) {
+            setInterval(() => {
+                profileImages[currentProfileImg].classList.remove('active');
+                currentProfileImg = (currentProfileImg + 1) % profileImages.length;
+                if(profileImages[currentProfileImg].style.display === 'none') {
+                    currentProfileImg = (currentProfileImg + 1) % profileImages.length;
+                }
+                profileImages[currentProfileImg].classList.add('active');
+            }, 3000);
+        }
+
+        document.addEventListener('contextmenu', function(e) {
+            if (e.target.tagName === 'IMG') e.preventDefault();
+        });
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.tagName === 'IMG') e.preventDefault();
+        });
+
+        function switchSystem(sys) {
+            activeSystem = sys;
+            ['rectuna', 'fred', 'odoo', 'rag'].forEach(id => {
+                const btn = document.getElementById(`tab-${id}`);
+                if (!btn) return;
+                btn.className = (id === sys)
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-surface text-cobalt shadow-xs'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition-all';
+            });
+            renderPlayground();
+        }
+        function setRectunaView(mode) { rectunaView = mode; renderPlayground(); }
+        function setRagStrategy(strat) { ragStrategy = strat; renderPlayground(); }
+
+        function filterOdoo(cat) {
+            document.querySelectorAll('.odoo-card').forEach(card => {
+                const cats = (card.dataset.odooCat || '').split(' ');
+                card.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
+            });
+            ['all','modules','integrations','nysc'].forEach(id => {
+                const tab = document.getElementById(`odoo-tab-${id}`);
+                if (!tab) return;
+                tab.className = (id === cat)
+                    ? 'odoo-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-surface text-cobalt shadow-xs'
+                    : 'odoo-tab px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink transition-all';
+            });
+        }
+
+        function renderPlayground() {
+            const container = document.getElementById('playgroundContainer');
+            container.classList.remove('panel-fade');
+            void container.offsetWidth;
+            container.classList.add('panel-fade');
+            if (activeSystem === 'rectuna') {
+                const rawSnippet = `INVOICE #INV-8841 | Date: 14-Nov-2026\nBilled To: Crestline Logistics Ltd\nItems: 2x API Node License @ $450.00 each\nTax (7.5%): $67.50 | Grand Total: USD 967.50`;
+                const jsonSnippet = `{\n  "invoice_id": "INV-8841",\n  "vendor": "Crestline Logistics Ltd",\n  "currency": "USD",\n  "subtotal": 900.00,\n  "tax": 67.50,\n  "total": 967.50\n}`;
+                container.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-line">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-display font-bold text-lg text-ink">Rectuna — LoRA JSON Extractor</h3>
+                                <span class="font-mono text-[11px] bg-cobaltSoft text-cobalt px-2 py-0.5 rounded-md font-medium">Qwen2.5-1.5B</span>
+                            </div>
+                            <p class="text-xs text-muted mt-1">Fine-tuned on 383 curated business records with deterministic schema normalization.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-mono font-medium">
+                            <a href="https://rectuna.vercel.app" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-cobalt hover:bg-cobaltHover text-white px-3 py-1.5 rounded-lg transition-colors"><span>Live App</span><span>&#8599;</span></a>
+                            <a href="https://huggingface.co/heydothan/rectuna-qwen2.5-1.5b" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-amberSoft text-amber border border-amber/25 hover:bg-amber/10 px-2.5 py-1.5 rounded-lg transition-colors"><span>HF Weights &#8599;</span></a>
+                            <a href="https://github.com/bolujava/rectuna" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-surface text-ink border border-line hover:bg-panel px-2.5 py-1.5 rounded-lg transition-colors"><span>GitHub &#8599;</span></a>
+                        </div>
+                    </div>
+                    <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="bg-canvas border border-line rounded-xl p-4 space-y-3">
+                                <div class="font-mono text-[11px] uppercase tracking-wider text-subtle">20-Case Held-Out Eval</div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1">
+                                        <span class="font-semibold text-ink">Rectuna (Fine-Tuned)</span>
+                                        <span class="text-cobalt font-bold">20 / 20 (100%)</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-line rounded-full overflow-hidden">
+                                        <div class="h-full bg-cobalt rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1">
+                                        <span class="text-muted">Base Qwen2.5-1.5B</span>
+                                        <span class="text-amber font-semibold">0 / 20 (0%)</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-line rounded-full overflow-hidden">
+                                        <div class="h-full bg-amber rounded-full" style="width: 4%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">PEFT / LoRA</span>
+                                <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">FastAPI Proxy</span>
+                                <span class="font-mono text-[11px] bg-panel text-ink px-2 py-0.5 rounded-md">4 Schemas</span>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[11px] text-subtle">Interactive Sample Transform</span>
+                                <div class="inline-flex rounded-lg bg-panel p-0.5 text-[11px] font-mono">
+                                    <button type="button" onclick="setRectunaView('raw')" class="px-2.5 py-1 rounded-md transition-colors ${rectunaView === 'raw' ? 'bg-amber text-white font-semibold' : 'text-muted hover:text-ink'}">1. Raw Text</button>
+                                    <button type="button" onclick="setRectunaView('extracted')" class="px-2.5 py-1 rounded-md transition-colors ${rectunaView === 'extracted' ? 'bg-cobalt text-white font-semibold' : 'text-muted hover:text-ink'}">2. Validated JSON</button>
+                                </div>
+                            </div>
+                            <pre class="bg-ink text-slate-100 rounded-xl p-4 font-mono text-xs overflow-x-auto leading-relaxed"><code>${rectunaView === 'raw' ? rawSnippet : jsonSnippet}</code></pre>
+                        </div>
+                    </div>`;
+            } else if (activeSystem === 'fred') {
+                container.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-line">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-display font-bold text-lg text-ink">FRED Economic Data Agent</h3>
+                                <span class="font-mono text-[11px] bg-amberSoft text-amber border border-amber/20 px-2 py-0.5 rounded-md font-medium">ReAct Tool-Calling</span>
+                            </div>
+                            <p class="text-xs text-muted mt-1">Queries live Federal Reserve series with calendar-quarter guardrails across a 15-question eval set.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-mono font-medium">
+                            <a href="https://fred-agent.vercel.app" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-cobalt hover:bg-cobaltHover text-white px-3 py-1.5 rounded-lg transition-colors"><span>Live App</span><span>&#8599;</span></a>
+                            <a href="https://github.com/bolujava/fred-agent" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-surface text-ink border border-line hover:bg-panel px-2.5 py-1.5 rounded-lg transition-colors"><span>GitHub &#8599;</span></a>
+                        </div>
+                    </div>
+                    <div class="mt-5 grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <div class="bg-canvas border border-line rounded-xl p-3.5 space-y-1">
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-subtle">Step 1 &bull; Query</div>
+                            <div class="text-xs font-semibold text-ink">"US CPI YoY in Q1 2024?"</div>
+                            <div class="font-mono text-[11px] text-cobalt">Q1 &rarr; Jan 1–Mar 31</div>
+                        </div>
+                        <div class="bg-canvas border border-line rounded-xl p-3.5 space-y-1">
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-subtle">Step 2 &bull; Tool Call</div>
+                            <div class="font-mono text-xs font-semibold text-ink">search_series()</div>
+                            <div class="font-mono text-[11px] text-muted">Matched: CPIAUCSL</div>
+                        </div>
+                        <div class="bg-canvas border border-line rounded-xl p-3.5 space-y-1">
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-subtle">Step 3 &bull; FRED API</div>
+                            <div class="font-mono text-xs font-semibold text-ink">fetch_observations()</div>
+                            <div class="font-mono text-[11px] text-amber">units="pc1" (YoY %)</div>
+                        </div>
+                        <div class="bg-cobaltSoft border border-cobalt/20 rounded-xl p-3.5 space-y-1">
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-cobalt font-semibold">Step 4 &bull; Verified</div>
+                            <div class="text-xs font-bold text-ink">3.2% Avg (Q1 2024)</div>
+                            <div class="font-mono text-[11px] text-cobalt">15/15 Eval Pass</div>
+                        </div>
+                    </div>`;
+            } else if (activeSystem === 'odoo') {
+                container.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-line">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-display font-bold text-lg text-ink">Odoo Module Architecture</h3>
+                                <span class="font-mono text-[11px] bg-amberSoft text-amber border border-amber/20 px-2 py-0.5 rounded-md font-medium">v14 → v19</span>
+                                <span class="font-mono text-[11px] bg-emeraldSoft text-emerald border border-emerald/25 px-2 py-0.5 rounded-md font-semibold">Shipped</span>
+                            </div>
+                            <p class="text-xs text-muted mt-1">Custom module stack layered over Odoo core, shipped with CI/CD and Linux ops.</p>
+                        </div>
+                        <a href="https://github.com/bolujava" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-surface text-ink border border-line hover:bg-panel px-2.5 py-1.5 rounded-lg font-mono text-xs transition-colors"><span>GitHub &#8599;</span></a>
+                    </div>
+                    <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
+                        <div class="bg-amberSoft/50 border border-amber/20 rounded-xl p-3.5 space-y-1.5">
+                            <div class="text-[10px] uppercase tracking-wider text-amber font-semibold">Custom Modules</div>
+                            <div class="text-ink font-semibold">NYSC Verification</div>
+                            <div class="text-ink font-semibold">Cash-Flow Analytics</div>
+                            <div class="text-ink font-semibold">Workflow Automation</div>
+                            <div class="text-muted text-[11px]">Python + QWeb + Odoo ORM</div>
+                        </div>
+                        <div class="bg-canvas border border-line rounded-xl p-3.5 space-y-1.5">
+                            <div class="text-[10px] uppercase tracking-wider text-subtle">Integrations</div>
+                            <div class="text-cobalt font-semibold">XML-RPC / JSON-RPC</div>
+                            <div class="text-cobalt font-semibold">Custom Python REST APIs</div>
+                            <div class="text-cobalt font-semibold">External financial streams</div>
+                            <div class="text-muted text-[11px]">Real-time reporting</div>
+                        </div>
+                        <div class="bg-canvas border border-line rounded-xl p-3.5 space-y-1.5">
+                            <div class="text-[10px] uppercase tracking-wider text-subtle">Deploy &amp; Ops</div>
+                            <div class="text-ink font-semibold">GitHub Actions CI/CD</div>
+                            <div class="text-ink font-semibold">Dockerized environments</div>
+                            <div class="text-ink font-semibold">Linux / Systemd</div>
+                            <div class="text-amber text-[11px]">-50% downtime</div>
+                        </div>
+                    </div>`;
+            } else {
+                const stats = ragStrategy === 'semantic'
+                    ? { hit: '91.4%', refusal: '96.0%', note: 'Preserves full ERP configuration procedures without splitting step sequences.' }
+                    : { hit: '74.2%', refusal: '82.0%', note: 'Splits multi-step Odoo/Zoho setup tables mid-paragraph, lowering recall.' };
+                container.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-line">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-display font-bold text-lg text-ink">Multi-ERP Documentation RAG</h3>
+                                <span class="font-mono text-[11px] bg-cobaltSoft text-cobalt px-2 py-0.5 rounded-md font-medium">Chroma + bge-small</span>
+                            </div>
+                            <p class="text-xs text-muted mt-1">Indexes ERPNext, Odoo &amp; Zoho docs with strict out-of-scope refusal prompts across 35 eval queries.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-mono font-medium">
+                            <span class="inline-flex items-center gap-1.5 bg-panel text-subtle border border-line px-2.5 py-1.5 rounded-lg"><span class="w-1.5 h-1.5 rounded-full bg-amber"></span><span>CLI &amp; Eval Suite</span></span>
+                            <a href="https://github.com/bolujava/rag-erp-eval" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-cobalt hover:bg-cobaltHover text-white px-3 py-1.5 rounded-lg transition-colors"><span>GitHub Repo &#8599;</span></a>
+                        </div>
+                    </div>
+                    <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                        <div class="md:col-span-5 space-y-3">
+                            <div class="font-mono text-[11px] uppercase tracking-wider text-subtle">Toggle Chunking Strategy</div>
+                            <div class="inline-flex rounded-xl bg-panel p-1 text-xs font-mono">
+                                <button type="button" onclick="setRagStrategy('semantic')" class="px-3 py-1.5 rounded-lg transition-colors ${ragStrategy === 'semantic' ? 'bg-cobalt text-white font-semibold' : 'text-muted hover:text-ink'}">Semantic</button>
+                                <button type="button" onclick="setRagStrategy('fixed')" class="px-3 py-1.5 rounded-lg transition-colors ${ragStrategy === 'fixed' ? 'bg-amber text-white font-semibold' : 'text-muted hover:text-ink'}">Fixed-Size</button>
+                            </div>
+                            <p class="text-xs text-muted leading-relaxed">${stats.note}</p>
+                        </div>
+                        <div class="md:col-span-7 grid grid-cols-3 gap-3">
+                            <div class="bg-canvas border border-line rounded-xl p-4">
+                                <div class="font-mono text-[10px] uppercase text-subtle">Retrieval Hit</div>
+                                <div class="font-display text-xl sm:text-2xl font-bold text-cobalt mt-1">${stats.hit}</div>
+                            </div>
+                            <div class="bg-canvas border border-line rounded-xl p-4">
+                                <div class="font-mono text-[10px] uppercase text-subtle">Safe Refusal</div>
+                                <div class="font-display text-xl sm:text-2xl font-bold text-amber mt-1">${stats.refusal}</div>
+                            </div>
+                            <div class="bg-canvas border border-line rounded-xl p-4">
+                                <div class="font-mono text-[10px] uppercase text-subtle">Eval Suite</div>
+                                <div class="font-display text-xl sm:text-2xl font-bold text-ink mt-1">35 Qs</div>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+        }
+
+        function copyEmail() {
+            const email = 'boluwatifeman@gmail.com';
+            const el = document.createElement('textarea');
+            el.value = email; el.style.position = 'fixed'; el.style.opacity = '0';
+            document.body.appendChild(el); el.select();
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('toast');
+                toast.classList.remove('hidden'); toast.classList.add('flex');
+                const h = document.getElementById('heroEmailLabel');
+                const f = document.getElementById('footerEmailLabel');
+                if (h) h.textContent = 'Copied!';
+                if (f) f.textContent = 'Copied!';
+                setTimeout(() => {
+                    toast.classList.add('hidden'); toast.classList.remove('flex');
+                    if (h) h.textContent = email;
+                    if (f) f.textContent = email;
+                }, 2200);
+            } catch (err) { console.error(err); }
+            document.body.removeChild(el);
+        }
+
+        renderPlayground();
+    </script>
+</body>
+</html>
